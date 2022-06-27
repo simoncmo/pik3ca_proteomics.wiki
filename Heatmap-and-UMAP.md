@@ -37,3 +37,23 @@ MakeTopProHeatmap(pancan_obj, palette_list = palette_list_pancan, split_column_b
                   anno_regular = c("Institution","PIK3CA mutation","Passage (pro)", 'cluster'))
 ```
 ![image](https://user-images.githubusercontent.com/54045654/176001850-b5723fd3-59d2-49fe-bf3c-ffc60f625504.png)
+
+## Individual Cancer Type
+```R
+### INdividual
+## RCC 
+obj_list[['RCC']] = MakeDataObj(protein_mtx_human, meta, histology = 'RCC') %>% MakeCluster(k=4) %>% MakeUmap
+dir.create('figure/RCC/')
+pdf('figure/RCC/Heatmap.pdf', width = 10, height = 10)
+MakeTopProHeatmap(obj_list[['RCC']], palette_list = palette_list_pancan, split_column = F)
+MakeTopProHeatmap(obj_list[['RCC']], palette_list = palette_list_pancan, split_column_by = 'PIK3CA mutation')
+MakeTopProHeatmap(obj_list[['RCC']], palette_list = palette_list_pancan, split_column_by = 'cluster')
+dev.off()
+pdf('figure/RCC/Umap.pdf', width = 10, height = 10)
+MakeMultipleDimPlot(obj_list[['RCC']], palette_list = palette_list_pancan, column_names = c('PIK3CA mutation','Treatment','cluster'))  
+dev.off()
+```
+
+![image](https://user-images.githubusercontent.com/54045654/176002202-c5da1f4a-62f3-4a59-9967-4090e10c807c.png)
+![image](https://user-images.githubusercontent.com/54045654/176002252-56e024c9-d287-4c3c-9f90-368a3cd3f538.png)
+
