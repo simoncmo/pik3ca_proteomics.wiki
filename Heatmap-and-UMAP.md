@@ -1,4 +1,9 @@
-# Tutorial to use heatmap
+# Tutorial to use heatmap/UMAP
+- to start using the function, source all files using
+```R
+## Source functions
+walk(list.files('script/proteomics/src/', full.names = T), source)
+```
 # PANCAN
 ```R
 # Step1: Make Plot object 
